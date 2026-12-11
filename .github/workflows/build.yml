@@ -1,59 +1,29 @@
-name: Build Multi-Platform Mod
+name: Build Geode Mod (Windows)
 
 on:
   push:
     branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: Win64
-            os: windows-latest
-          - target: MacOS
-            os: macos-latest
-          - target: Android64
-            os: ubuntu-latest
-
-    runs-on: ${{ matrix.os }}
+  build-windows:
+    runs-on: windows-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build ${{ matrix.target }}
+      - name: Build Geode mod (Win64)
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
-          target: ${{ matrix.target }}
+          target: Win64
           sdk: given
-          combine: true
+          build-config: Release
 
-      - name: Upload ${{ matrix.target }} artifact
+      - name: Upload Windows .geode artifact
         uses: actions/upload-artifact@v4
         with:
-          name: build-${{ matrix.target }}
+          name: GDR2Bot-Windows
           path: ${{ steps.build.outputs.build-output }}
-
-  combine:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download all platform builds
-        uses: actions/download-artifact@v4
-        with:
-          path: builds
-
-      - name: Combine into single .geode file
-        id: combine
-        uses: geode-sdk/build-geode-mod/combine@main
-        with:
-          path: builds
-
-      - name: Upload combined .geode
-        uses: actions/upload-artifact@v4
-        with:
-          name: GDR2Bot-Combined
-          path: ${{ steps.combine.outputs.build-output }}
