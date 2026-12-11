@@ -23,3 +23,4 @@ CPMAddPackage(
 
 target_link_libraries(${PROJECT_NAME} GDReplayFormat)
 setup_geode_mod(${PROJECT_NAME})
+
