@@ -1,11 +1,14 @@
 {
-  "geode": "v5.11.2",
-  "gd": {
-    "win": "2.2081"
-  },
-  "id": "fdlbricks.fdls-bot",
-  "name": "FDL's Bot",
-  "version": "v1.0.0",
-  "developer": "fdlbricks",
-  "description": "A simple botting program for Geometry Dash."
+	"geode": "v5.0.0",
+	"gd": {
+		"win": "2.2081",
+		"mac": "2.2081",
+		"android": "2.2081",
+		"ios": "2.2081"
+	},
+	"version": "v1.0.0",
+	"id": "fdlbricks.fdls-bot",
+	"name": "FDL's Bot",
+	"developer": "FDLBricks",
+	"description": "Record and replay Geometry Dash macros in the GDR2 format."
 }
