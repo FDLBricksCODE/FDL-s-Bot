@@ -1,0 +1,11 @@
+{
+  "geode": "v5.11.2",
+  "gd": {
+    "win": "2.2081"
+  },
+  "id": "fdlbricks.fdls-bot",
+  "name": "FDL's Bot",
+  "version": "v1.0.0",
+  "developer": "fdlbricks",
+  "description": "A simple botting program for Geometry Dash."
+}
